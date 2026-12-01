@@ -1,3 +1,7 @@
+## Unreleased
+
+* Fix: `adx_merge_policy` with `entity_type = "database"` failed on every read. The check whether the database exists sent `.show database <name>`, which ADX rejects as a syntax error even for existing databases. It now filters `.show databases`.
+
 ## v0.0.44
 
 * New resource: `adx_cluster_managed_identity_policy_entry`, manages one identity's entry in the cluster-level managed identity policy (`AllowedUsages`, e.g. `AutomatedFlows` for update policies) without touching other entries.
